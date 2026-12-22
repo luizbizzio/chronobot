@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR" translate="no" class="notranslate">
+<head>
+  <meta charset="utf-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1821">
+  <title>Chrono Bot</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main id="stage" aria-label="Fábrica do Chrono">
+    <canvas id="world" width="1080" height="1920" aria-label="Linha de empacotamento 3D"></canvas>
+    <span id="splitDivider" hidden aria-hidden="true"></span>
+    <aside id="liveRank" aria-label="Top 7 da live" hidden>
+      <h2>Top 7 da live</h2>
+      <ol id="rankList"></ol>
+    </aside>
+    <p id="giftAlert" role="status" hidden></p>
+    <p id="followNotice" role="status" hidden></p>
+    <aside id="audiencePoll" aria-label="Votação da live" hidden><strong></strong><span></span><small></small></aside>
+    <p id="caption" role="status" hidden></p>
+    <div id="videoLayer" hidden><video id="videoclip" playsinline preload="none"></video></div>
+    <div id="farewellBlack" hidden aria-hidden="true"></div>
+    <button id="audioEnable" hidden>Ativar áudio</button>
+  </main>
+  <script type="importmap">{"imports":{"three":"/vendor/three.module.js"}}</script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

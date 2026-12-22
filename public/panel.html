@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR" translate="no" class="notranslate">
+<head>
+  <meta charset="utf-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1821">
+  <title>Chrono Bot · Painel</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="panel-window">
+  <aside id="operatorPanel" aria-label="Painel do Chrono">
+    <header class="operator-header"><div><h1>Painel do Chrono</h1><p id="connection" role="status">Conectando…</p></div></header>
+
+    <section class="operator-card" aria-labelledby="productionHeading">
+      <div class="card-heading"><h2 id="productionHeading">Produção</h2>
+        <button id="pause" type="button">Pausar</button><button id="resume" type="button" hidden>Retomar</button>
+      </div>
+      <button id="finishLive" type="button" class="finish-live-button">Finalizar live</button>
+      <p id="finishLiveState" class="operator-feedback" role="status"></p>
+      <dl class="operator-metrics">
+        <div><dt>Empilhadas</dt><dd id="metricTotal">—</dd></div>
+        <div><dt>Em espera</dt><dd id="metricWaiting">—</dd></div>
+        <div><dt>FPS real</dt><dd id="metricFps">—</dd></div>
+      </dl>
+      <label for="fpsSlider">Limite de FPS</label>
+      <div class="fps-controls">
+        <input id="fpsSlider" type="range" min="15" max="60" value="30">
+        <input id="fpsNumber" aria-label="Limite de FPS em número" type="number" min="15" max="60" step="1" value="30" required>
+      </div>
+      <p id="fpsResult" class="operator-feedback" role="status"></p>
+      <form id="resolutionForm">
+        <div class="resolution-controls">
+          <label for="renderWidth">Largura (px)<input id="renderWidth" type="number" min="320" max="3840" step="1" value="1080" required></label>
+          <label for="renderHeight">Altura (px)<input id="renderHeight" type="number" min="320" max="3840" step="1" value="1920" required></label>
+          <button id="saveResolution" type="submit">Salvar resolução</button>
+        </div>
+        <p id="resolutionResult" class="operator-feedback" role="status"></p>
+      </form>
+      <label class="startup-option" for="windowsStartup"><input id="windowsStartup" type="checkbox" disabled> Iniciar com o Windows</label>
+      <p id="startupResult" class="operator-feedback" role="status"></p>
+    </section>
+
+    <details class="operator-card" open>
+      <summary>Qualidade gráfica</summary>
+      <label><input type="checkbox" data-graphic="antialias" checked> Antialiasing</label>
+      <label><input type="checkbox" data-graphic="ambientOcclusion" checked> Oclusão ambiental</label>
+      <label><input type="checkbox" data-graphic="bloom" checked> Bloom</label>
+      <label><input type="checkbox" data-graphic="reflections"> Reflexos nos metais</label>
+      <p id="graphicsResult" class="operator-feedback" role="status"></p>
+    </details>
+    <details class="operator-card" open>
+      <summary>Legendas</summary>
+      <form id="captionForm">
+        <fieldset id="captionControls">
+          <label><input id="captionsEnabled" type="checkbox" checked> Mostrar legendas</label>
+          <label><input id="captionHighlight" type="checkbox" checked> Destacar a palavra falada</label>
+          <label><input id="captionSpeakerColor" type="checkbox" checked> Destaque na cor de quem fala</label>
+          <div class="caption-colors">
+            <label>Texto<input id="captionTextColor" type="color" value="#ffffff"></label>
+            <label>Destaque manual<input id="captionHighlightColor" type="color" value="#ffdf32"></label>
+            <label>Contorno<input id="captionStrokeColor" type="color" value="#101522"></label>
+          </div>
+          <label for="captionFontSize">Tamanho da fonte <output id="captionSizeValue"></output></label>
+          <input id="captionFontSize" type="range" min="30" max="70" step="1" value="46">
+          <label for="captionStrokeWidth">Espessura do contorno <output id="captionStrokeValue"></output></label>
+          <input id="captionStrokeWidth" type="range" min="0" max="6" step="1" value="3">
+          <p id="captionPreview">Até a <span class="spoken">caixa</span> tá rindo.</p>
+          <button type="submit">Salvar legendas</button>
+        </fieldset>
+        <p id="captionsResult" class="operator-feedback" role="status"></p>
+      </form>
+    </details>
+
+    <details class="operator-card">
+      <summary>Eventos</summary>
+      <label for="seasonalTheme">Tema da fábrica</label>
+      <select id="seasonalTheme"></select>
+      <label for="splitCamera">Câmera dividida</label>
+      <select id="splitCamera"><option value="on">Fábrica em cima, eventos embaixo</option><option value="off">Câmera única</option></select>
+      <p id="splitResult" class="operator-feedback" role="status"></p>
+      <label for="repairEnabled"><input id="repairEnabled" type="checkbox" checked> Panes ocasionais nas esteiras</label>
+      <button id="testRepair" type="button">Testar pane da esteira</button>
+      <p id="repairResult" class="operator-feedback" role="status"></p>
+      <p id="seasonalResult" class="operator-feedback" role="status"></p>
+      <p class="operator-hint">Byte e Bip jogam durante os intervalos da produção.</p>
+    </details>
+
+    <section class="operator-card" aria-labelledby="clipsHeading">
+      <h2 id="clipsHeading">Videoclipes</h2>
+      <p id="clipState">Buscando vídeos…</p>
+      <label><input id="automaticClips" type="checkbox"> Tocar automaticamente</label>
+      <div class="clip-controls">
+        <label for="clipInterval">Intervalo em minutos
+          <input id="clipInterval" type="number" min="1" max="180" step="1" value="15" required>
+        </label>
+        <button id="playClip" type="button">Tocar aleatório agora</button>
+      </div>
+      <p id="clipResult" class="operator-feedback" role="status"></p>
+      <p class="operator-hint">Coloque seus vídeos em <code>public/videoclipes</code>.</p>
+    </section>
+
+    <section class="operator-card" aria-labelledby="audienceHeading">
+      <h2 id="audienceHeading">Interação com o público</h2>
+      <label for="audienceChoice">Votação no chat</label>
+      <select id="audienceChoice"><option value="random">Pergunta bobinha aleatória · 1 minuto</option><option value="inspection">O patrão tá chegando</option><option value="rps">Pedra, papel e tesoura</option></select>
+      <button id="startAudiencePoll" type="button">Abrir votação</button>
+      <button id="audienceAddress" type="button">Robô fala com o público</button>
+      <p id="audienceResult" class="operator-feedback" role="status"></p>
+      <p id="audienceState" role="status"></p>
+      <button id="finishLive" type="button" class="finish-live-button">Finalizar live</button>
+      <p id="finishLiveState" class="operator-feedback" role="status"></p>
+      <dl class="operator-metrics">
+        <div><dt>Follow até aparecer</dt><dd id="followLatency">—</dd></div>
+        <div><dt>Voto até o resultado</dt><dd id="pollLatency">—</dd></div>
+      </dl>
+    </section>
+
+    <section class="operator-card" aria-labelledby="voiceHeading">
+      <h2 id="voiceHeading">Voz</h2>
+      <p id="voiceState">Consultando a síntese…</p>
+      <div id="voiceCache" hidden>
+        <progress id="voiceProgress" aria-label="Áudios de roteiro prontos"></progress>
+        <p id="voiceCacheText"></p>
+      </div>
+      <details id="voiceStudio">
+        <summary>Ajustar voz por robô</summary>
+        <form id="voiceForm">
+          <fieldset id="voiceControls" disabled>
+            <label for="voiceRobot">Robô</label>
+            <select id="voiceRobot"></select>
+            <label for="voiceSource">Voz em português brasileiro</label>
+            <select id="voiceSource"></select>
+            <div id="voiceSliders"></div>
+            <details open><summary>Filtros robóticos</summary><div id="voiceEffects"></div></details>
+            <div id="voiceCloneControls">
+            <label for="voiceReference">Nova referência em PT-BR</label>
+            <input id="voiceReference" type="file" accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac">
+            <p id="voiceReferenceInfo" class="operator-hint"></p>
+            <label><input id="voiceDefaultReference" type="checkbox"> Usar a referência original</label>
+            <p class="operator-hint">Use 6 a 30 segundos de voz limpa, sem música. Até 10 MB.</p>
+            </div>
+            <label for="voiceText">Frase de teste (opcional)</label>
+            <input id="voiceText" maxlength="180" placeholder="Digite uma frase em português">
+            <div class="voice-actions">
+              <button id="voicePreview" class="secondary" type="button">Ouvir teste</button>
+              <button id="voiceSave" type="submit">Salvar ajustes</button>
+              <button id="voicePrepare" class="secondary" type="button" hidden>Preparar voz para a live</button>
+            </div>
+            <audio id="voiceSample" controls hidden></audio>
+            <p id="voicePreparation" class="operator-hint" role="status"></p>
+            <p class="operator-hint">As vozes locais usam Piper ou Kokoro. Para clonar uma gravação, escolha Chatterbox. Salve e prepare antes da live. Ajustes prontos são reutilizados sem processar a mesma fala de novo.</p>
+          </fieldset>
+          <p id="voiceResult" class="operator-feedback" role="status"></p>
+        </form>
+      </details>
+    </section>
+
+    <details class="operator-card">
+      <summary>Importar seguidores para a fila</summary>
+      <form id="followerImport">
+        <label for="followerFile">Arquivo de seguidores do TikTok (JSON ou TXT)</label>
+        <input id="followerFile" type="file" accept=".json,.txt,application/json,text/plain">
+        <label for="followerNames">Ou cole os nomes de usuário, um por linha</label>
+        <textarea id="followerNames" rows="4"></textarea>
+        <button id="importFollowers">Enfileirar seguidores</button>
+        <p id="followerResult" class="operator-feedback" role="status"></p>
+      </form>
+    </details>
+    <details class="operator-card" id="demoTools">
+      <summary>Adicionar seguidores e simular eventos</summary>
+      <p id="demoSpeed" class="operator-hint" hidden><a href="/?speed=12">Velocidade 12×</a> · <a href="/">Velocidade normal</a></p>
+      <label for="user">Nome para testar presentes e chat</label><input id="user" value="SeguidorTeste">
+      <fieldset>
+        <legend>Produção</legend>
+        <button data-event="follow">Novo seguidor</button>
+        <button data-event="burst">100 seguidores</button>
+        <p class="operator-hint">Os testes de seguidores sorteiam nomes fictícios brasileiros.</p>
+        <button data-event="like">100 likes</button>
+      </fieldset>
+      <fieldset>
+        <legend>Presentes</legend>
+        <button data-event="cheap">Rosa · 1</button>
+        <button data-event="medium">Confete · 50</button>
+        <button data-event="premium">Fogos · 500</button>
+        <button data-event="extreme">Festival · 2.500</button>
+        <button data-event="epic">Epic Pianist</button>
+        <label for="count">Quantidade de estrelas</label><input id="count" type="number" min="1" max="100" value="3">
+        <button data-event="gift">Enviar estrelas</button>
+      </fieldset>
+      <label for="message">Mensagem para o Chrono</label><input id="message" value="Chrono, como você empilha as caixas?">
+      <button data-event="chat">Enviar mensagem</button>
+      <fieldset>
+        <legend>Cenas e coreografias</legend>
+        <label for="sceneSearch">Buscar cena ou coreografia</label><input id="sceneSearch" type="search">
+        <div id="sceneGrid" aria-label="Cenas e coreografias"></div>
+        <p><button id="screamTest" class="secondary">Testar grito 8-bit</button></p>
+        <p id="chaosResult" role="status"></p>
+      </fieldset>
+    </details>
+    <details class="operator-card">
+      <summary>Diagnóstico</summary>
+      <section id="dashboard" aria-label="Diagnóstico da transmissão"></section>
+    </details>
+    <details class="operator-card">
+      <summary>Configurações avançadas</summary>
+      <p class="operator-hint">Chaves e tokens ficam no arquivo <code>.env</code>.</p>
+      <textarea id="configEditor" aria-label="Configuração JSON" spellcheck="false"></textarea>
+      <button id="save">Validar e salvar</button>
+      <button id="reload" class="secondary">Recarregar do arquivo</button>
+      <button id="defaults" class="secondary">Preencher padrões</button>
+      <p id="configResult" role="status"></p>
+    </details>
+    <p id="result" class="operator-feedback" role="status"></p>
+  </aside>
+  <script type="module" src="/control.js"></script>
+</body>
+</html>

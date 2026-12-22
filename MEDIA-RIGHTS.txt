@@ -1,0 +1,14 @@
+ChronoBot music and video
+Copyright (c) Luiz Bizzio. All rights reserved.
+
+The GNU GPL applies to ChronoBot software as described in the repository.
+The original songs and music videos are separate works and are excluded
+from that license. This covers the recordings and clips in public/music/,
+public/videoclipes/ and web/assets/music/, as well as their deployed copies
+in music/ and videoclipes/, including conversions and split video files.
+
+Visitors may play the media through the official ChronoBot demo, including
+through its built-in offline playback. Obtain permission from Luiz Bizzio
+before redistributing, reusing, modifying for publication, or rehosting
+the media. Rights granted by law remain applicable.
+

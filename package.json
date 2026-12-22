@@ -1,0 +1,30 @@
+{
+  "name": "chrono-bot",
+  "version": "4.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Fábrica 3D vertical interativa para TikTok LIVE: seguidores, caixas, IA do Chrono, voz e presentes",
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "stop": "node scripts/start.mjs --stop",
+    "dev": "node scripts/start.mjs",
+    "test": "node --test tests/*.test.js",
+    "check": "node scripts/check.mjs",
+    "voice:presets": "node scripts/prerender-voices.mjs",
+    "video:optimize": "node scripts/optimize-clips.mjs",
+    "build:web": "node scripts/build-web.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "three": "^0.187.0",
+    "tiktok-live-connector": "^2.5.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "license": "GPL-3.0-only"
+}
